@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Золотое сечение Москвы</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f0;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #FFD700 0%, #e6c200 100%);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            margin: 0;
+            font-size: 2.8em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #444;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        
+        .content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .search-box {
+            background-color: #e8f4ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px dashed #FFD700;
+        }
+        
+        input[type="text"] {
+            width: 70%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #b3541e;
+            box-shadow: 0 0 8px rgba(179, 84, 30, 0.3);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #FFD700 0%, #ffcc00 100%);
+            color: #333;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            transform-origin: center;
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #ffcc00 0%, #e6b800 100%);
+            color: #222;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(179, 84, 30, 0.4);
+            letter-spacing: 0.5px;
+        }
+        
+        button:active {
+            transform: translateY(-2px) scale(0.98);
+            transition: all 0.1s;
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        button:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .map-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            border: 2px solid #FFD700;
+            padding: 10px 20px;
+            margin: 0 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            color: #333;
+            box-shadow: 0 3px 10px rgba(255, 215, 0, 0.2);
+        }
+        
+        .map-btn:hover {
+            background: linear-gradient(135deg, #FFD700 0%, #ffcc00 100%);
+            color: white;
+            transform: translateY(-4px) rotate(2deg);
+            box-shadow: 0 8px 20px rgba(179, 84, 30, 0.4);
+            border-color: #b3541e;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+        
+        .map-btn:active {
+            transform: translateY(-1px) rotate(1deg);
+            transition: all 0.1s;
+        }
+        
+        .map-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s;
+        }
+        
+        .map-btn:hover::before {
+            left: 100%;
+        }
+        
+        .monument-card button {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            padding: 10px 18px;
+            font-size: 14px;
+            border: 2px solid #FFD700;
+            margin-top: 15px;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+        }
+        
+        .monument-card button:hover {
+            background: linear-gradient(135deg, #FFD700 0%, #e6c200 100%);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.4);
+            border-color: #b3541e;
+        }
+        
+        .golden-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700 0%, #e6c200 100%);
+            color: #333;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: default;
+        }
+        
+        .golden-badge:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(135deg, #ffcc00 0%, #d4af37 100%);
+        }
+        
+        .monument-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        
+        .monument-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-diagram {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #FFD700 0%, #e6c200 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .monument-card:hover .card-diagram {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #ffcc00 0%, #d4af37 100%);
+        }
+        
+        .monument {
+            background-color: #fff9e6;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 6px solid #FFD700;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+        
+        .monument:hover {
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.2);
+            border-left-color: #b3541e;
+        }
+        
+        .monument h3 {
+            color: #333;
+            margin-top: 0;
+            font-size: 1.5em;
+            width: 100%;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .monument:hover h3 {
+            border-bottom-color: #b3541e;
+        }
+        
+        .monument-content {
+            flex: 3;
+            min-width: 300px;
+        }
+        
+        .monument-image {
+            flex: 2;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .diagram-container {
+            width: 100%;
+            height: 200px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 3px solid #FFD700;
+            position: relative;
+            margin: 10px 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .monument:hover .diagram-container {
+            border-color: #b3541e;
+            transform: translateY(-3px);
+        }
+        
+        .architecture-diagram {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .golden-ratio-line {
+            position: absolute;
+            background-color: rgba(179, 84, 30, 0.7);
+            border: 2px dashed #b3541e;
+        }
+        
+        .golden-ratio-label {
+            position: absolute;
+            background-color: #FFD700;
+            color: #333;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .diagram-container:hover .golden-ratio-label {
+            transform: scale(1.1);
+            background-color: #b3541e;
+            color: white;
+        }
+        
+        .golden-rectangle {
+            width: 200px;
+            height: 124px;
+            background-color: #FFD700;
+            margin: 20px auto;
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .golden-rectangle:hover {
+            transform: rotate(3deg) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .golden-rectangle::after {
+            content: '';
+            width: 124px;
+            height: 124px;
+            background-color: #b3541e;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: all 0.4s ease;
+        }
+        
+        .golden-rectangle:hover::after {
+            transform: scale(0.95);
+            background-color: #9a3e17;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #666;
+            margin-top: 40px;
+            font-size: 14px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .map-container {
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 25px 0;
+            border: 3px solid #FFD700;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .map-container:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #b3541e;
+        }
+        
+        .custom-marker {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FFD700 0%, #ffcc00 100%);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .custom-marker:hover {
+            transform: rotate(-45deg) scale(1.2);
+            box-shadow: 0 4px 15px rgba(179, 84, 30, 0.5);
+            background: linear-gradient(135deg, #ffcc00 0%, #b3541e 100%);
+        }
+        
+        .custom-marker::before {
+            content: 'Φ';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            color: #333;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .custom-marker::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            top: 5px;
+            left: 5px;
+        }
+        
+        .pulsing-marker {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+        
+        .map-legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .map-legend:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 12px;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+            margin-right: 10px;
+        }
+        
+        .map-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .monuments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .monument-card-content {
+            padding: 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.8em;
+            margin: 30px 0 20px;
+            color: #333;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .section-title:hover {
+            color: #b3541e;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #FFD700, #b3541e);
+            margin: 10px auto;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .section-title:hover:after {
+            width: 150px;
+            background: linear-gradient(to right, #b3541e, #FFD700);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .content, .search-box, .monument-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .monument-card:nth-child(1) { animation-delay: 0.1s; }
+        .monument-card:nth-child(2) { animation-delay: 0.2s; }
+        .monument-card:nth-child(3) { animation-delay: 0.3s; }
+        .monument-card:nth-child(4) { animation-delay: 0.4s; }
+        .monument-card:nth-child(5) { animation-delay: 0.5s; }
+        .monument-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        @media (max-width: 768px) {
+            input[type="text"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .monument {
+                flex-direction: column;
+            }
+            
+            .monuments-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+            
+            .map-btn {
+                margin: 5px;
+                display: inline-block;
+            }
+            
+            button {
+                padding: 12px 20px;
+            }
+            
+            .map-legend {
+                bottom: 10px;
+                right: 10px;
+                max-width: 150px;
+                padding: 10px;
+            }
+        }
+        
+        #resultsContainer > div {
+            animation: fadeInUp 0.5s ease-out;
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Φ Золотое сечение Москвы</h1>
+        <p class="subtitle">Исследование математических пропорций в архитектуре столицы</p>
+    </div>
+    
+    <div class="content">
+        <h2>Что такое золотое сечение?</h2>
+        <p><strong>Золотое сечение (φ ≈ 1.618)</strong> — это математическая пропорция, при которой отношение целого к большей части равно отношению большей части к меньшей. Эту гармоничную пропорцию обозначают греческой буквой Φ (фи).</p>
+        
+        <div style="text-align: center; margin: 25px 0;">
+            <div class="golden-rectangle"></div>
+            <p style="margin-top: 10px;"><strong>Φ ≈ 1.618</strong> — золотая пропорция</p>
+        </div>
+        
+        <p>Золотое сечение встречается в природе, искусстве и архитектуре. Архитекторы Москвы сознательно или интуитивно использовали эту пропорцию для создания гармоничных и эстетически pleasing зданий.</p>
+    </div>
+    
+    <div class="search-box">
+        <h2>Поиск памятников архитектуры</h2>
+        <p>Введите название памятника, чтобы узнать, как в нём использовано золотое сечение:</p>
+        <input type="text" id="searchInput" placeholder="Например: Храм Василия Блаженного">
+        <button onclick="searchMonument()"><i class="fas fa-search"></i> Найти</button>
+        
+        <p><small>Попробуйте: Спасская башня, Большой театр, МГУ, Храм Христа Спасителя</small></p>
+    </div>
+    
+    <div id="results" class="results">
+        <h2 class="section-title">Результаты поиска</h2>
+        <div id="resultsContainer"></div>
+    </div>
+    
+    <div class="content">
+        <h2 class="section-title">Карта памятников Москвы</h2>
+        <p>Исследуйте расположение архитектурных объектов, в которых обнаружено золотое сечение:</p>
+        
+        <div class="map-controls">
+            <button class="map-btn" onclick="showAllMonuments()"><i class="fas fa-map-marker-alt"></i> Показать все</button>
+            <button class="map-btn" onclick="showByCentury('19')"><i class="fas fa-landmark"></i> XIX век</button>
+            <button class="map-btn" onclick="showByCentury('20')"><i class="fas fa-university"></i> XX век</button>
+            <button class="map-btn" onclick="showByCentury('21')"><i class="fas fa-building"></i> XXI век</button>
+            <button class="map-btn" onclick="toggleSatellite()"><i class="fas fa-satellite"></i> Спутник</button>
+        </div>
+        
+        <div id="map" class="map-container"></div>
+        
+        <div id="mapLegend" class="map-legend">
+            <h4 style="margin-top: 0; color: #b3541e;"><i class="fas fa-key"></i> Легенда карты</h4>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #FFD700 0%, #e6c200 100%);"></div>
+                <span>XV-XVIII века</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #b3541e 0%, #9a3e17 100%);"></div>
+                <span>XIX век</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #708090 0%, #5a6a7a 100%);"></div>
+                <span>XX век</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #87CEEB 0%, #5cb0d4 100%);"></div>
+                <span>XXI век</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #FFD700 0%, #b3541e 100%); border-radius: 50%; width: 12px; height: 12px;"></div>
+                <span>Пульсирующий маркер</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="content">
+        <h2 class="section-title">Примеры золотого сечения в Москве</h2>
+        
+        <div class="monuments-grid" id="monumentsGrid">
+        </div>
+    </div>
+    
+    <div class="content">
+        <h2 class="section-title">Все памятники архитектуры</h2>
+        
+        <div id="allMonuments">
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Сайт создан для школьного проекта по математике и архитектуре</p>
+        <p>© 2024 г. Москва</p>
+    </div>
+    
+    <script>
+        const monuments = [
+            {
+                id: 1,
+                name: "Храм Василия Блаженного",
+                description: "Соотношение высот центральной (47 м) и боковых (29 м) церквей составляет 1.62, что близко к золотому сечению. Купола расположены по спирали Фибоначчи, которая математически связана с φ.",
+                goldenRatio: "47м / 29м ≈ 1.62",
+                century: "16",
+                coords: [55.7525, 37.6231],
+                diagramType: "cathedral",
+                color: "#FFD700"
+            },
+            {
+                id: 2,
+                name: "Спасская башня Кремля",
+                description: "Высота башни (71 м) к ширине основания (44 м) = 1.613, что почти идеально соответствует золотому сечению. Часы на башне вписаны в золотой прямоугольник.",
+                goldenRatio: "71м / 44м ≈ 1.613",
+                century: "15",
+                coords: [55.7522, 37.6216],
+                diagramType: "tower",
+                color: "#FFD700"
+            },
+            {
+                id: 3,
+                name: "Большой театр",
+                description: "Колонны портика (8 штук) и треугольный фронтон образуют пропорцию φ. Фасад можно разделить по золотому сечению в соотношении 1:1.618.",
+                goldenRatio: "Высота фасада / высота портика = 1.618",
+                century: "19",
+                coords: [55.7602, 37.6186],
+                diagramType: "theater",
+                color: "#b3541e"
+            },
+            {
+                id: 4,
+                name: "Главное здание МГУ",
+                description: "Центральная башни (240 м) и боковые корпуса (148 м) соотносятся как 1.62:1. Шпиль делится на секции по золотому сечению.",
+                goldenRatio: "240м / 148м ≈ 1.62",
+                century: "20",
+                coords: [55.7039, 37.5289],
+                diagramType: "university",
+                color: "#708090"
+            },
+            {
+                id: 5,
+                name: "Храм Христа Спасителя",
+                description: "Высота храма (103 м) к высоте купола (64 м) составляет 1.609, близко к φ. Окна и арки имеют пропорции золотого сечения.",
+                goldenRatio: "103м / 64м ≈ 1.609",
+                century: "19",
+                coords: [55.7447, 37.6053],
+                diagramType: "cathedral2",
+                color: "#b3541e"
+            },
+            {
+                id: 6,
+                name: "ГУМ",
+                description: "Галереи внутри ГУМа имеют пропорции, близкие к золотому прямоугольнику (1:1.618). Арки и проходы спроектированы по гармоничным пропорциям.",
+                goldenRatio: "Длина галерей / ширина = 1.62",
+                century: "19",
+                coords: [55.7547, 37.6218],
+                diagramType: "building",
+                color: "#b3541e"
+            },
+            {
+                id: 7,
+                name: "Останкинская башня",
+                description: "Высота башни (540 м) делится на секции в пропорции φ. Основание и основная часть соотносятся как 1:1.618.",
+                goldenRatio: "Высота основной части / высота основания ≈ 1.618",
+                century: "20",
+                coords: [55.8197, 37.6117],
+                diagramType: "tower2",
+                color: "#708090"
+            },
+            {
+                id: 8,
+                name: "Царь-колокол",
+                description: "Высота колокола (6.14 м) к его диаметру (3.81 м) составляет 1.612, что близко к золотому сечению.",
+                goldenRatio: "6.14м / 3.81м ≈ 1.612",
+                century: "18",
+                coords: [55.7500, 37.6187],
+                diagramType: "bell",
+                color: "#FFD700"
+            },
+            {
+                id: 9,
+                name: "Новодевичий монастырь",
+                description: "Колокольня монастыря (72 м) и высота Смоленского собора (44.5 м) соотносятся как 1.618:1. Окна и арки имеют пропорции φ.",
+                goldenRatio: "72м / 44.5м ≈ 1.618",
+                century: "16",
+                coords: [55.7256, 37.5569],
+                diagramType: "monastery",
+                color: "#FFD700"
+            },
+            {
+                id: 10,
+                name: "Москва-Сити (Башня Федерация)",
+                description: "Современный небоскреб использует золотое сечение в пропорциях стеклянных панелей и делении фасада на секции.",
+                goldenRatio: "Соотношение секций фасада = 1.618",
+                century: "21",
+                coords: [55.7496, 37.5394],
+                diagramType: "skyscraper",
+                color: "#87CEEB"
+            },
+            {
+                id: 11,
+                name: "Красная площадь",
+                description: "Соотношение длины (330 м) к ширине (70 м) площади составляет 4.71, но отдельные элементы архитектуры используют φ.",
+                goldenRatio: "Пропорции архитектурных элементов = 1.618",
+                century: "15",
+                coords: [55.7539, 37.6208],
+                diagramType: "square",
+                color: "#FFD700"
+            },
+            {
+                id: 12,
+                name: "Третьяковская галерея",
+                description: "Фасад галереи разделен на секции в пропорциях золотого сечения. Окна и входные порталы используют φ.",
+                goldenRatio: "Фасадные секции = 1.618",
+                century: "19",
+                coords: [55.7415, 37.6208],
+                diagramType: "gallery",
+                color: "#b3541e"
+            },
+            {
+                id: 13,
+                name: "Мавзолей Ленина",
+                description: "Пирамидальная структура мавзолея построена по принципу золотого треугольника. Высота к ширине = 1.62.",
+                goldenRatio: "Высота / ширина = 1.62",
+                century: "20",
+                coords: [55.7539, 37.6199],
+                diagramType: "pyramid",
+                color: "#708090"
+            },
+            {
+                id: 14,
+                name: "Поклонная гора",
+                description: "Монумент Победы высотой 141.8 м делится на секции по золотому сечению. Каждый 10 см = 1 день войны.",
+                goldenRatio: "Секции монумента = 1.618",
+                century: "20",
+                coords: [55.7303, 37.5053],
+                diagramType: "obelisk",
+                color: "#708090"
+            },
+            {
+                id: 15,
+                name: "Сталинские высотки",
+                description: "Семь сталинских высоток используют золотое сечение в пропорциях шпилей и этажей. Высота к ширине = φ.",
+                goldenRatio: "Высота / ширина = 1.618",
+                century: "20",
+                coords: [55.7520, 37.5800],
+                diagramType: "stalin",
+                color: "#708090"
+            },
+            {
+                id: 16,
+                name: "Цирк на Цветном бульваре",
+                description: "Купол цирка построен по принципу золотого сечения. Диаметр к высоте = 1.62.",
+                goldenRatio: "Диаметр / высота = 1.62",
+                century: "19",
+                coords: [55.7667, 37.6200],
+                diagramType: "dome",
+                color: "#b3541e"
+            },
+            {
+                id: 17,
+                name: "Московский планетарий",
+                description: "Купол планетария - идеальная полусфера, вписанная в золотой прямоугольник. Радиус к высоте = φ.",
+                goldenRatio: "Радиус / высота = 1.618",
+                century: "20",
+                coords: [55.7622, 37.5836],
+                diagramType: "planetarium",
+                color: "#708090"
+            },
+            {
+                id: 18,
+                name: "ВДНХ",
+                description: "Арка главного входа и павильоны построены по принципам золотого сечения. Пропорции арок = 1.618.",
+                goldenRatio: "Арки ВДНХ = 1.618",
+                century: "20",
+                coords: [55.8300, 37.6300],
+                diagramType: "arch",
+                color: "#708090"
+            },
+            {
+                id: 19,
+                name: "Парк Горького",
+                description: "Фонтаны и аллеи парка спроектированы с использованием золотых пропорций. Соотношение аллей = φ.",
+                goldenRatio: "Пропорции аллей = 1.618",
+                century: "20",
+                coords: [55.7286, 37.6039],
+                diagramType: "park",
+                color: "#708090"
+            },
+            {
+                id: 20,
+                name: "Арбат",
+                description: "Пропорции зданий на Арбате следуют золотому сечению. Высота фасадов к ширине = 1.62.",
+                goldenRatio: "Фасады зданий = 1.62",
+                century: "18",
+                coords: [55.7500, 37.5900],
+                diagramType: "street",
+                color: "#FFD700"
+            },
+            {
+                id: 21,
+                name: "Триумфальная арка",
+                description: "Арка построена по классическим канонам с использованием золотого сечения. Высота к ширине пролета = 1.618.",
+                goldenRatio: "Высота / ширина = 1.618",
+                century: "19",
+                coords: [55.7364, 37.5197],
+                diagramType: "triumph",
+                color: "#b3541e"
+            },
+            {
+                id: 22,
+                name: "Дом Пашкова",
+                description: "Один из красивейших особняков Москвы использует золотое сечение в пропорциях колонн и фронтонов.",
+                goldenRatio: "Колонны / фронтоны = 1.618",
+                century: "18",
+                coords: [55.7497, 37.6064],
+                diagramType: "mansion",
+                color: "#FFD700"
+            },
+            {
+                id: 23,
+                name: "Бункер-42",
+                description: "Подземные помещения бункера спроектированы с учетом золотых пропорций для оптимальной прочности.",
+                goldenRatio: "Пропорции помещений = 1.618",
+                century: "20",
+                coords: [55.7600, 37.6278],
+                diagramType: "bunker",
+                color: "#708090"
+            },
+            {
+                id: 24,
+                name: "Московский зоопарк",
+                description: "Павильоны зоопарка построены с использованием золотого сечения для гармоничного восприятия.",
+                goldenRatio: "Павильоны = 1.618",
+                century: "19",
+                coords: [55.7631, 37.5764],
+                diagramType: "zoo",
+                color: "#b3541e"
+            },
+            {
+                id: 25,
+                name: "Московский метрополитен",
+                description: "Станции метро, особенно кольцевой линии, используют золотое сечение в архитектуре залов.",
+                goldenRatio: "Пропорции залов = 1.618",
+                century: "20",
+                coords: [55.7586, 37.6189],
+                diagramType: "metro",
+                color: "#708090"
+            },
+            {
+                id: 26,
+                name: "Царицыно",
+                description: "Дворцовый комплекс использует золотое сечение в арках, окнах и пропорциях зданий.",
+                goldenRatio: "Арки и окна = 1.618",
+                century: "18",
+                coords: [55.6158, 37.6822],
+                diagramType: "palace",
+                color: "#FFD700"
+            },
+            {
+                id: 27,
+                name: "Коломенское",
+                description: "Церкви и постройки музея-заповедника следуют древнерусским канонам с использованием φ.",
+                goldenRatio: "Древнерусские пропорции = 1.618",
+                century: "16",
+                coords: [55.6675, 37.6697],
+                diagramType: "church",
+                color: "#FFD700"
+            },
+            {
+                id: 28,
+                name: "Кремль в Измайлово",
+                description: "Современная реконструкция использует золотое сечение в пропорциях башен и стен.",
+                goldenRatio: "Башни / стены = 1.618",
+                century: "21",
+                coords: [55.7889, 37.7511],
+                diagramType: "kremlin",
+                color: "#87CEEB"
+            },
+            {
+                id: 29,
+                name: "Музей космонавтики",
+                description: "Монумент «Покорителям космоса» использует золотое сечение в своей стреловидной форме.",
+                goldenRatio: "Наклон монумента = 1.618",
+                century: "20",
+                coords: [55.8231, 37.6394],
+                diagramType: "rocket",
+                color: "#708090"
+            },
+            {
+                id: 30,
+                name: "Московский международный деловой центр",
+                description: "Современные небоскребы используют золотое сечение в пропорциях стеклянных фасадов.",
+                goldenRatio: "Фасады небоскребов = 1.618",
+                century: "21",
+                coords: [55.7497, 37.5394],
+                diagramType: "business",
+                color: "#87CEEB"
+            }
+        ];
+
+        function createDiagram(type, goldenRatio = "1.618") {
+            const diagramDiv = document.createElement('div');
+            diagramDiv.className = 'architecture-diagram';
+            
+            switch(type) {
+                case 'cathedral':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 80px; height: 120px; background: #8B4513; left: 50%; top: 40px; transform: translateX(-50%);"></div>
+                        <div style="position: absolute; width: 60px; height: 100px; background: #A0522D; left: 30%; top: 60px;"></div>
+                        <div style="position: absolute; width: 60px; height: 100px; background: #A0522D; left: 60%; top: 60px;"></div>
+                        <div class="golden-ratio-line" style="width: 2px; height: 120px; left: 50%; top: 40px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 52%; top: 100px;">47м</div>
+                        <div class="golden-ratio-label" style="left: 32%; top: 120px;">29м</div>
+                        <div class="golden-ratio-label" style="left: 62%; top: 120px;">29м</div>
+                        <div class="golden-ratio-label" style="left: 45%; top: 70px; background: #b3541e; color: white;">Φ = ${goldenRatio}</div>
+                    `;
+                    break;
+                case 'tower':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 50px; height: 150px; background: #B8860B; left: 50%; top: 20px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-line" style="height: 2px; width: 150px; left: 50%; top: 120px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 52%; top: 80px;">71м</div>
+                        <div class="golden-ratio-label" style="left: 70%; top: 122px;">44м</div>
+                        <div class="golden-ratio-label" style="left: 30%; top: 50px; background: #b3541e; color: white;">Φ = ${goldenRatio}</div>
+                    `;
+                    break;
+                case 'theater':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 180px; height: 80px; background: #DAA520; left: 50%; top: 70px; transform: translateX(-50%);"></div>
+                        <div style="position: absolute; width: 160px; height: 30px; background: #B8860B; left: 50%; top: 40px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-line" style="width: 2px; height: 80px; left: 50%; top: 70px;"></div>
+                        <div class="golden-ratio-label" style="left: 52%; top: 90px;">Φ = ${goldenRatio}</div>
+                        <div class="golden-ratio-label" style="left: 20%; top: 110px; background: #b3541e; color: white;">Фасад</div>
+                        <div class="golden-ratio-label" style="left: 70%; top: 110px; background: #b3541e; color: white;">Портик</div>
+                    `;
+                    break;
+                case 'university':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 40px; height: 140px; background: #708090; left: 50%; top: 30px; transform: translateX(-50%);"></div>
+                        <div style="position: absolute; width: 80px; height: 100px; background: #808080; left: 30%; top: 60px;"></div>
+                        <div style="position: absolute; width: 80px; height: 100px; background: #808080; left: 60%; top: 60px;"></div>
+                        <div class="golden-ratio-label" style="left: 52%; top: 100px;">240м</div>
+                        <div class="golden-ratio-label" style="left: 32%; top: 120px;">148м</div>
+                        <div class="golden-ratio-label" style="left: 45%; top: 70px; background: #b3541e; color: white;">Φ = ${goldenRatio}</div>
+                    `;
+                    break;
+                case 'skyscraper':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 30px; height: 160px; background: #87CEEB; left: 50%; top: 20px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-line" style="height: 2px; width: 100px; left: 50%; top: 100px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 52%; top: 60px;">Φ = ${goldenRatio}</div>
+                        <div class="golden-ratio-label" style="left: 30%; top: 102px;">Секция A</div>
+                        <div class="golden-ratio-label" style="left: 65%; top: 102px;">Секция B</div>
+                    `;
+                    break;
+                case 'building':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 150px; height: 80px; background: #DAA520; left: 50%; top: 60px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-line" style="height: 2px; width: 120px; left: 50%; top: 100px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 40%; top: 80px;">Длина</div>
+                        <div class="golden-ratio-label" style="left: 60%; top: 120px;">Ширина</div>
+                        <div class="golden-ratio-label" style="left: 45%; top: 40px; background: #b3541e; color: white;">Φ = ${goldenRatio}</div>
+                    `;
+                    break;
+                case 'tower2':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 20px; height: 160px; background: #708090; left: 50%; top: 20px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-line" style="height: 2px; width: 80px; left: 50%; top: 100px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 52%; top: 60px;">540м</div>
+                        <div class="golden-ratio-label" style="left: 30%; top: 102px; background: #b3541e; color: white;">Φ = ${goldenRatio}</div>
+                    `;
+                    break;
+                case 'bell':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 100px; height: 62px; background: #FFD700; left: 50%; top: 70px; transform: translate(-50%); border-radius: 50px 50px 0 0;"></div>
+                        <div class="golden-ratio-label" style="left: 45%; top: 90px;">6.14м</div>
+                        <div class="golden-ratio-label" style="left: 55%; top: 120px;">3.81м</div>
+                        <div class="golden-ratio-label" style="left: 40%; top: 50px; background: #b3541e; color: white;">Φ = ${goldenRatio}</div>
+                    `;
+                    break;
+                case 'square':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 180px; height: 40px; background: #8B4513; left: 50%; top: 80px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 45%; top: 70px;">330м</div>
+                        <div class="golden-ratio-label" style="left: 55%; top: 100px;">70м</div>
+                        <div class="golden-ratio-label" style="left: 40%; top: 40px; background: #b3541e; color: white;">Архитектурные элементы</div>
+                    `;
+                    break;
+                case 'pyramid':
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 100px solid #708090; left: 50%; top: 50px; transform: translateX(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 45%; top: 100px;">Высота</div>
+                        <div class="golden-ratio-label" style="left: 55%; top: 150px;">Ширина</div>
+                        <div class="golden-ratio-label" style="left: 40%; top: 30px; background: #b3541e; color: white;">Φ = ${goldenRatio}</div>
+                    `;
+                    break;
+                default:
+                    diagramDiv.innerHTML = `
+                        <div style="position: absolute; width: 100px; height: 62px; background: #FFD700; left: 50%; top: 50%; transform: translate(-50%, -50%);"></div>
+                        <div style="position: absolute; width: 62px; height: 62px; background: #b3541e; left: calc(50% + 38px); top: 50%; transform: translateY(-50%);"></div>
+                        <div class="golden-ratio-label" style="left: 45%; top: 60%;">1</div>
+                        <div class="golden-ratio-label" style="left: 60%; top: 60%;">0.618</div>
+                        <div class="golden-ratio-label" style="left: 40%; top: 40%; background: #b3541e; color: white;">Φ = 1.618</div>
+                    `;
+            }
+            
+            return diagramDiv;
+        }
+        
+        let map;
+        let markers = [];
+        let satelliteLayer = null;
+        let currentLayer = 'street';
+        
+        function createCustomIcon(color, isPulsing = false) {
+            const iconClass = isPulsing ? 'custom-marker pulsing-marker' : 'custom-marker';
+            
+            return L.divIcon({
+                className: iconClass,
+                html: `<div style="background: ${color}; width: 40px; height: 40px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); position: relative; box-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+                          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg); color: #333; font-weight: bold; font-size: 18px;">Φ</div>
+                          <div style="position: absolute; width: 20px; height: 20px; background: rgba(255, 255, 255, 0.3); border-radius: 50%; top: 5px; left: 5px;"></div>
+                       </div>`,
+                iconSize: [40, 40],
+                iconAnchor: [20, 40],
+                popupAnchor: [0, -40]
+            });
+        }
+        
+        function darkenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) - amt;
+            const G = (num >> 8 & 0x00FF) - amt;
+            const B = (num & 0x0000FF) - amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+        
+        function getColorByCentury(century) {
+            switch(century) {
+                case '15':
+                case '16':
+                case '17':
+                case '18':
+                    return '#FFD700';
+                case '19':
+                    return '#b3541e';
+                case '20':
+                    return '#708090';
+                case '21':
+                    return '#87CEEB';
+                default:
+                    return '#FFD700';
+            }
+        }
+        
+        function initMap() {
+            map = L.map('map').setView([55.7558, 37.6176], 12);
+            
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '© OpenStreetMap contributors, © CARTO',
+                maxZoom: 19,
+                subdomains: 'abcd'
+            }).addTo(map);
+            
+            satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+                maxZoom: 19
+            });
+            
+            monuments.forEach(monument => {
+                const color = getColorByCentury(monument.century);
+                const icon = createCustomIcon(color, monument.id === 1 || monument.id === 4);
+                
+                const marker = L.marker(monument.coords, { icon: icon })
+                    .addTo(map)
+                    .bindPopup(`
+                        <div style="padding: 10px; max-width: 250px;">
+                            <h3 style="margin-top: 0; color: #b3541e;">${monument.name}</h3>
+                            <p><strong>Золотое сечение:</strong> ${monument.goldenRatio}</p>
+                            <p>${monument.description.substring(0, 120)}...</p>
+                            <button onclick="document.getElementById('searchInput').value = '${monument.name}'; searchMonument();" 
+                                    style="background: ${color}; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; width: 100%; color: white;">
+                                Подробнее
+                            </button>
+                        </div>
+                    `);
+                
+                marker.on('mouseover', function() {
+                    this.openPopup();
+                });
+                
+                markers.push({
+                    marker: marker,
+                    century: monument.century,
+                    id: monument.id
+                });
+            });
+            
+            L.circle([55.7558, 37.6176], {
+                color: '#FFD700',
+                fillColor: 'rgba(255, 215, 0, 0.1)',
+                fillOpacity: 0.3,
+                radius: 2000
+            }).addTo(map);
+            
+            L.control.scale({
+                position: 'bottomleft',
+                imperial: false,
+                metric: true
+            }).addTo(map);
+        }
+        
+        function toggleSatellite() {
+            if (currentLayer === 'street') {
+                map.removeLayer(map._layers[Object.keys(map._layers)[1]]);
+                satelliteLayer.addTo(map);
+                currentLayer = 'satellite';
+                document.querySelector('.fa-satellite').parentElement.innerHTML = '<i class="fas fa-map"></i> Карта';
+            } else {
+                map.removeLayer(satelliteLayer);
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                    attribution: '© OpenStreetMap contributors, © CARTO',
+                    maxZoom: 19,
+                    subdomains: 'abcd'
+                }).addTo(map);
+                currentLayer = 'street';
+                document.querySelector('.fa-map').parentElement.innerHTML = '<i class="fas fa-satellite"></i> Спутник';
+            }
+        }
+        
+        function showAllMonuments() {
+            markers.forEach(item => {
+                item.marker.addTo(map);
+            });
+            
+            markers.forEach((item, index) => {
+                setTimeout(() => {
+                    item.marker.getElement().style.transform = 'translate(-50%, -50%) scale(1.2)';
+                    setTimeout(() => {
+                        item.marker.getElement().style.transform = 'translate(-50%, -50%) scale(1)';
+                    }, 300);
+                }, index * 100);
+            });
+        }
+        
+        function showByCentury(century) {
+            markers.forEach(item => {
+                if (item.century === century) {
+                    item.marker.addTo(map);
+                    item.marker.getElement().style.transform = 'translate(-50%, -50%) scale(1.5)';
+                    setTimeout(() => {
+                        item.marker.getElement().style.transform = 'translate(-50%, -50%) scale(1)';
+                    }, 300);
+                } else {
+                    map.removeLayer(item.marker);
+                }
+            });
+        }
+        
+        function searchMonument() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsDiv = document.getElementById('results');
+            
+            if (!input) {
+                alert("Введите название памятника!");
+                return;
+            }
+            
+            resultsContainer.innerHTML = "";
+            let found = false;
+            
+            for (let i = 0; i < monuments.length; i++) {
+                if (monuments[i].name.toLowerCase().includes(input)) {
+                    found = true;
+                    
+                    const monumentDiv = document.createElement('div');
+                    monumentDiv.className = 'monument';
+                    monumentDiv.innerHTML = `
+                        <h3>${monuments[i].name} <span class="golden-badge">Φ = ${monuments[i].goldenRatio}</span></h3>
+                        <div class="monument-content">
+                            <p><strong>Золотое сечение:</strong> ${monuments[i].description}</p>
+                            <p><strong>Век постройки:</strong> ${getCenturyName(monuments[i].century)}</p>
+                            <p><strong>Математическое соотношение:</strong> ${monuments[i].goldenRatio}</p>
+                            <p>Это наглядный пример того, как архитекторы используют математические законы для создания гармоничных и красивых сооружений.</p>
+                        </div>
+                        <div class="monument-image">
+                            <div class="diagram-container">
+                                ${createDiagram(monuments[i].diagramType, monuments[i].goldenRatio.match(/[\d.]+/)?.[0] || "1.618").outerHTML}
+                            </div>
+                            <p class="image-caption">Схематическое изображение золотого сечения в архитектуре</p>
+                        </div>
+                    `;
+                    
+                    resultsContainer.appendChild(monumentDiv);
+                    
+                    if (map) {
+                        map.setView(monuments[i].coords, 16);
+                        
+                        const markerObj = markers.find(m => m.id === monuments[i].id);
+                        if (markerObj) {
+                            const markerElement = markerObj.marker.getElement();
+                            markerElement.style.transform = 'translate(-50%, -50%) scale(1.5)';
+                            markerElement.style.zIndex = '1000';
+                            markerElement.style.transition = 'all 0.5s ease';
+                            
+                            setTimeout(() => {
+                                markerElement.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                            }, 500);
+                            
+                            setTimeout(() => {
+                                markerElement.style.transform = 'translate(-50%, -50%) scale(1)';
+                            }, 1000);
+                            
+                            markerObj.marker.openPopup();
+                        }
+                    }
+                }
+            }
+            
+            if (!found) {
+                const notFoundDiv = document.createElement('div');
+                notFoundDiv.className = 'monument';
+                notFoundDiv.innerHTML = `
+                    <h3>Памятник не найден</h3>
+                    <p>Попробуйте ввести другое название. Например: "Храм Василия Блаженного" или "Спасская башня".</p>
+                    <p>В нашей базе есть: ${monuments.slice(0, 5).map(m => m.name).join(', ')} и другие.</p>
+                `;
+                
+                resultsContainer.appendChild(notFoundDiv);
+            }
+            
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function displayMonumentsGrid() {
+            const gridContainer = document.getElementById('monumentsGrid');
+            const allMonumentsContainer = document.getElementById('allMonuments');
+            
+            gridContainer.innerHTML = '';
+            allMonumentsContainer.innerHTML = '';
+            
+            monuments.slice(0, 9).forEach(monument => {
+                const card = document.createElement('div');
+                card.className = 'monument-card';
+                card.onclick = () => {
+                    document.getElementById('searchInput').value = monument.name;
+                    searchMonument();
+                };
+                
+                card.innerHTML = `
+                    <div class="card-diagram">
+                        ${createDiagram(monument.diagramType, monument.goldenRatio.match(/[\d.]+/)?.[0] || "1.618").outerHTML}
+                    </div>
+                    <div class="monument-card-content">
+                        <h3>${monument.name}</h3>
+                        <p>${monument.description.substring(0, 100)}...</p>
+                        <span class="golden-badge" style="background: ${getColorByCentury(monument.century)}">${getCenturyName(monument.century)}</span>
+                        <span class="golden-badge">Φ = ${monument.goldenRatio}</span>
+                    </div>
+                `;
+                
+                gridContainer.appendChild(card);
+            });
+            
+            monuments.forEach(monument => {
+                const monumentDiv = document.createElement('div');
+                monumentDiv.className = 'monument';
+                monumentDiv.innerHTML = `
+                    <h3>${monument.name} <span class="golden-badge" style="background: ${getColorByCentury(monument.century)}">${getCenturyName(monument.century)}</span> <span class="golden-badge">Φ = ${monument.goldenRatio}</span></h3>
+                    <div class="monument-content">
+                        <p><strong>Золотое сечение:</strong> ${monument.description}</p>
+                        <button onclick="document.getElementById('searchInput').value = '${monument.name}'; searchMonument();" style="margin-top: 10px;"><i class="fas fa-map-marker-alt"></i> Показать на карте</button>
+                    </div>
+                    <div class="monument-image">
+                        <div class="diagram-container">
+                            ${createDiagram(monument.diagramType, monument.goldenRatio.match(/[\d.]+/)?.[0] || "1.618").outerHTML}
+                        </div>
+                        <p class="image-caption">Схема золотого сечения в ${monument.name}</p>
+                    </div>
+                `;
+                
+                allMonumentsContainer.appendChild(monumentDiv);
+            });
+        }
+        
+        function getCenturyName(century) {
+            const centuries = {
+                "15": "XV век",
+                "16": "XVI век",
+                "17": "XVII век",
+                "18": "XVIII век",
+                "19": "XIX век",
+                "20": "XX век",
+                "21": "XXI век"
+            };
+            return centuries[century] || `${century} век`;
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                searchMonument();
+            }
+        });
+        
+        window.onload = function() {
+            initMap();
+            displayMonumentsGrid();
+            
+            const testButton = document.createElement('button');
+            testButton.innerHTML = '<i class="fas fa-eye"></i> Тест: показать все памятники';
+            testButton.style.margin = '10px';
+            testButton.onclick = function() {
+                document.getElementById('searchInput').value = '';
+                const resultsContainer = document.getElementById('resultsContainer');
+                const resultsDiv = document.getElementById('results');
+                
+                resultsContainer.innerHTML = '';
+                
+                monuments.forEach(monument => {
+                    const monumentDiv = document.createElement('div');
+                    monumentDiv.className = 'monument';
+                    monumentDiv.innerHTML = `
+                        <h3>${monument.name} <span class="golden-badge">Φ = ${monument.goldenRatio}</span></h3>
+                        <div class="monument-content">
+                            <p><strong>Золотое сечение:</strong> ${monument.description}</p>
+                            <p><strong>Век постройки:</strong> ${getCenturyName(monument.century)}</p>
+                        </div>
+                    `;
+                    resultsContainer.appendChild(monumentDiv);
+                });
+                
+                resultsDiv.style.display = 'block';
+                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            document.querySelector('.search-box').appendChild(testButton);
+            
+            setTimeout(() => {
+                const mapElement = document.getElementById('map');
+                mapElement.style.transform = 'scale(0.95)';
+                mapElement.style.opacity = '0.8';
+                
+                setTimeout(() => {
+                    mapElement.style.transition = 'all 0.5s ease';
+                    mapElement.style.transform = 'scale(1)';
+                    mapElement.style.opacity = '1';
+                }, 100);
+            }, 500);
+        };
+    </script>
+</body>
+</html>
